@@ -1,0 +1,99 @@
+{
+  "name": "HealthProfile",
+  "type": "object",
+  "properties": {
+    "onboarded": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the Nora Health introduction has been completed"
+    },
+    "daily_step_goal": {
+      "type": "number",
+      "default": 8000,
+      "description": "The user's own daily step goal"
+    },
+    "calorie_goal": {
+      "type": "number",
+      "default": 2000,
+      "description": "Daily calorie target used for nutrition progress"
+    },
+    "protein_goal_g": {
+      "type": "number",
+      "default": 120,
+      "description": "Daily protein target in grams"
+    },
+    "carbs_goal_g": {
+      "type": "number",
+      "default": 250,
+      "description": "Daily carbohydrate target in grams"
+    },
+    "fat_goal_g": {
+      "type": "number",
+      "default": 65,
+      "description": "Daily fat target in grams"
+    },
+    "water_goal_ml": {
+      "type": "number",
+      "default": 2000,
+      "description": "Daily water target in millilitres"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional notes about health goals"
+    }
+  },
+  "required": [
+    "onboarded"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
