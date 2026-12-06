@@ -1,1 +1,1 @@
-hi
+hi. Java is cool
