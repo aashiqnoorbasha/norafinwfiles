@@ -1,0 +1,100 @@
+{
+  "name": "RecoveryBreak",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The day the break was taken"
+    },
+    "start_time": {
+      "type": "string",
+      "description": "Time the break started (HH:mm), when known"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 240,
+      "description": "Length of the break in minutes"
+    },
+    "break_type": {
+      "type": "string",
+      "enum": [
+        "screen",
+        "quiet",
+        "stretching",
+        "outdoor",
+        "downtime"
+      ],
+      "enumColors": [
+        "blue",
+        "gray",
+        "green",
+        "yellow",
+        "purple"
+      ],
+      "default": "quiet",
+      "description": "The kind of break that was taken"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Optional note about the break"
+    }
+  },
+  "required": [
+    "date",
+    "duration_minutes",
+    "break_type"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
