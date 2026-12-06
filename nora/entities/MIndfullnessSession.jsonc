@@ -1,0 +1,98 @@
+{
+  "name": "MindfulnessSession",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The day the session was completed"
+    },
+    "start_time": {
+      "type": "string",
+      "description": "Time the session started (HH:mm), when known"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 240,
+      "description": "Length of the session in minutes"
+    },
+    "activity": {
+      "type": "string",
+      "enum": [
+        "meditation",
+        "guided_relaxation",
+        "quiet_reflection",
+        "mindful_breathing"
+      ],
+      "enumColors": [
+        "green",
+        "purple",
+        "gray",
+        "blue"
+      ],
+      "default": "meditation",
+      "description": "The kind of mindfulness practice"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Optional note about the session"
+    }
+  },
+  "required": [
+    "date",
+    "duration_minutes",
+    "activity"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
