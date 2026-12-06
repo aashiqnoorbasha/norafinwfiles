@@ -1,0 +1,87 @@
+{
+  "name": "WaterLog",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The day the water was drunk"
+    },
+    "amount_ml": {
+      "type": "number",
+      "description": "Millilitres of water logged in this entry"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "voice"
+      ],
+      "default": "manual",
+      "enumColors": [
+        "gray",
+        "blue"
+      ],
+      "description": "Whether the amount was tapped in or reported to Nora by voice"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Optional note about the drink"
+    }
+  },
+  "required": [
+    "date",
+    "amount_ml"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
