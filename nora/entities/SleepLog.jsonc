@@ -1,0 +1,104 @@
+{
+  "name": "SleepLog",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The date of the sleep log"
+    },
+    "bedtime": {
+      "type": "string",
+      "description": "Time the user went to bed (HH:mm format)"
+    },
+    "fell_asleep_time": {
+      "type": "string",
+      "description": "Estimated time the user fell asleep (HH:mm format)"
+    },
+    "wake_time": {
+      "type": "string",
+      "description": "Time the user woke up (HH:mm format)"
+    },
+    "quality": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Sleep quality rating from 1-5"
+    },
+    "duration_hours": {
+      "type": "number",
+      "description": "Calculated sleep duration in hours"
+    },
+    "mood": {
+      "type": "string",
+      "description": "Mood upon waking, if mentioned"
+    },
+    "factors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Factors that affected sleep (e.g. Caffeine, Stress, Screen Time, Exercise, Alcohol)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes about sleep"
+    }
+  },
+  "required": [
+    "date",
+    "bedtime",
+    "wake_time",
+    "quality"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
