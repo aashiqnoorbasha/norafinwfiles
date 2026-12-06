@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="https://media.base44.com/images/public/6965a68184e402a6e24f1f9c/7da87477b2f14b2e8656515d868cd30a_95d365278945c25114a237e6b6a3617f_image.png" />
+    <link rel="apple-touch-icon" href="https://media.base44.com/images/public/6965a68184e402a6e24f1f9c/7da87477b2f14b2e8656515d868cd30a_95d365278945c25114a237e6b6a3617f_image.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#F7F5EF" />
+    <meta
+      name="description"
+      content="Nora is a personal health companion. Bring your health information together, understand your habits, and discover meaningful ways to improve your everyday wellbeing."
+    />
+    <meta property="og:title" content="Nora — Your health, understood." />
+    <meta
+      property="og:description"
+      content="Understand. Improve. Live healthier. Nora brings sleep, activity, nutrition and daily notes into one calm place."
+    />
+    <title>Nora — Your health, understood.</title>
+  </head>
+  <body>
+    <script>
+      (function() {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('snoozely-theme');
+        } catch (e) {
+          stored = null;
+        }
+        // No manual choice stored yet: follow the device (Android/iOS dark mode).
+        var theme = stored || 'auto';
+        var prefersDark;
+        if (window.matchMedia) {
+          prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } else {
+          var hour = new Date().getHours();
+          prefersDark = (hour >= 18 || hour < 6);
+        }
+        var resolved = theme === 'auto' ? (prefersDark ? 'dark' : 'light') : theme;
+        var root = document.documentElement;
+        root.classList.toggle('dark', resolved === 'dark');
+        // An explicit Light pick opts out of the system-dark baseline in index.css.
+        root.classList.toggle('theme-light', theme === 'light');
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
