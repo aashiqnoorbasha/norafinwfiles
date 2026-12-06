@@ -1,0 +1,150 @@
+{
+  "name": "FoodEntry",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The day this food was eaten"
+    },
+    "meal": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "default": "breakfast",
+      "description": "Which meal the food belongs to"
+    },
+    "name": {
+      "type": "string",
+      "description": "What was eaten"
+    },
+    "serving": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Portion description, e.g. 'about 1 cup, 150 g'"
+    },
+    "calories": {
+      "type": "number",
+      "description": "Calories as entered by the user or estimated by Nora Vision"
+    },
+    "protein_g": {
+      "type": "number",
+      "description": "Protein in grams"
+    },
+    "carbs_g": {
+      "type": "number",
+      "description": "Carbohydrates in grams"
+    },
+    "fat_g": {
+      "type": "number",
+      "description": "Fat in grams"
+    },
+    "fiber_g": {
+      "type": "number",
+      "description": "Fiber in grams, when available"
+    },
+    "sugar_g": {
+      "type": "number",
+      "description": "Sugar in grams, when available"
+    },
+    "sodium_mg": {
+      "type": "number",
+      "description": "Sodium in milligrams, when available"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "vision"
+      ],
+      "default": "manual",
+      "enumColors": [
+        "gray",
+        "blue"
+      ],
+      "description": "Where the values came from: typed by the user or estimated from a meal photo"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "description": "How confident Nora Vision is about this estimate"
+    },
+    "scan_id": {
+      "type": "string",
+      "description": "The meal scan this entry was created from, if any"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Optional note about the meal"
+    }
+  },
+  "required": [
+    "date",
+    "meal",
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
