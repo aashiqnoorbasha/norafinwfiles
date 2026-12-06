@@ -1,0 +1,78 @@
+{
+  "name": "Alarm",
+  "type": "object",
+  "properties": {
+    "alarm_time": {
+      "type": "string",
+      "description": "Alarm time in HH:mm 24-hour format"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the alarm is currently enabled"
+    },
+    "last_triggered_date": {
+      "type": "string",
+      "format": "date",
+      "description": "The date the alarm last triggered (to prevent re-triggering same day)"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional notes about this alarm"
+    }
+  },
+  "required": [
+    "alarm_time"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
