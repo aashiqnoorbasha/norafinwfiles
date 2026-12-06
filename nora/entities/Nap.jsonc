@@ -1,0 +1,89 @@
+{
+  "name": "Nap",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The date of the nap"
+    },
+    "start_time": {
+      "type": "string",
+      "description": "Nap start time HH:mm"
+    },
+    "end_time": {
+      "type": "string",
+      "description": "Nap end time HH:mm"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Calculated nap duration in minutes"
+    },
+    "quality": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Rest quality rating 1-5"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional notes about this nap"
+    }
+  },
+  "required": [
+    "date",
+    "start_time",
+    "end_time"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
